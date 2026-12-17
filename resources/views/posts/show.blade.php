@@ -15,5 +15,14 @@
             <hr>
             <div class="post-content">{{ $post->content }}</div>
         </div>
+        <div class="card-footer bg-white">
+            <a href="{{ route('posts.edit', $post) }}" class="btn btn-warning btn-sm">Sửa</a>
+            <form action="{{ route('posts.destroy', $post) }}" method="POST" class="d-inline"
+                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa bài viết này?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+            </form>
+        </div>
     </article>
 @endsection

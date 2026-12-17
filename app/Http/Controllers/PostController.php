@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePostRequest;
+use App\Http\Requests\UpdatePostRequest;
 use App\Models\Category;
 use App\Models\Post;
-use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
@@ -50,26 +50,34 @@ class PostController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Hiển thị form sửa bài viết, điền sẵn dữ liệu cũ
      */
-    public function edit(string $id)
+    public function edit(Post $post)
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return view('posts.edit', compact('post', 'categories'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Cập nhật bài viết sau khi dữ liệu đã được UpdatePostRequest kiểm tra
      */
-    public function update(Request $request, string $id)
+    public function update(UpdatePostRequest $request, Post $post)
     {
-        //
+        $post->update($request->validated());
+
+        return redirect()->route('posts.show', $post)
+            ->with('success', 'Cập nhật bài viết thành công!');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Xóa bài viết
      */
-    public function destroy(string $id)
+    public function destroy(Post $post)
     {
-        //
+        $post->delete();
+
+        return redirect()->route('posts.index')
+            ->with('success', 'Đã xóa bài viết "' . $post->title . '".');
     }
 }

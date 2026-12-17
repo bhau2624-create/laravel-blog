@@ -16,6 +16,7 @@
                     <th>Tiêu đề</th>
                     <th style="width: 190px">Danh mục</th>
                     <th style="width: 130px">Ngày đăng</th>
+                    <th style="width: 140px">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,10 +28,20 @@
                         </td>
                         <td><span class="badge text-bg-info">{{ $post->category->name }}</span></td>
                         <td>{{ $post->created_at->format('d/m/Y') }}</td>
+                        <td>
+                            <a href="{{ route('posts.edit', $post) }}" class="btn btn-warning btn-sm">Sửa</a>
+                            {{-- Form xóa: gửi POST kèm _method=DELETE; confirm() hỏi lại trước khi gửi --}}
+                            <form action="{{ route('posts.destroy', $post) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa bài viết này?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="text-center text-secondary py-4">Chưa có bài viết nào.</td>
+                        <td colspan="5" class="text-center text-secondary py-4">Chưa có bài viết nào.</td>
                     </tr>
                 @endforelse
             </tbody>
