@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePostRequest;
 use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
@@ -29,13 +30,14 @@ class PostController extends Controller
     }
 
     /**
-     * Lưu bài viết mới (tạm thời chưa kiểm tra dữ liệu)
+     * Lưu bài viết mới sau khi dữ liệu đã được StorePostRequest kiểm tra
      */
-    public function store(Request $request)
+    public function store(StorePostRequest $request)
     {
-        Post::create($request->only(['title', 'content', 'category_id']));
+        Post::create($request->validated());
 
-        return redirect()->route('posts.index');
+        return redirect()->route('posts.index')
+            ->with('success', 'Thêm bài viết thành công!');
     }
 
     /**
