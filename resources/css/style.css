@@ -1,0 +1,26 @@
+/* CSS riêng của dự án Blog MH31 */
+body {
+    background-color: #f5f6f8;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.post-card {
+    transition: box-shadow 0.2s;
+}
+
+.post-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.post-content {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+footer {
+    font-size: 0.9rem;
+}
