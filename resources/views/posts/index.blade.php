@@ -1,0 +1,42 @@
+@extends('layouts.app')
+
+@section('title', 'Danh sách bài viết')
+
+@section('content')
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Danh sách bài viết</h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 70px">STT</th>
+                    <th>Tiêu đề</th>
+                    <th style="width: 190px">Danh mục</th>
+                    <th style="width: 130px">Ngày đăng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($posts as $post)
+                    <tr>
+                        <td>{{ $posts->firstItem() + $loop->index }}</td>
+                        <td>
+                            <a href="{{ route('posts.show', $post) }}" class="text-decoration-none">{{ $post->title }}</a>
+                        </td>
+                        <td><span class="badge text-bg-info">{{ $post->category->name }}</span></td>
+                        <td>{{ $post->created_at->format('d/m/Y') }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">Chưa có bài viết nào.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-3">
+        {{ $posts->links() }}
+    </div>
+@endsection
