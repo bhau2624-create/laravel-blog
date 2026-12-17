@@ -5,6 +5,7 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="mb-0">Danh sách bài viết</h2>
+        <a href="{{ route('posts.create') }}" class="btn btn-success">+ Thêm bài viết</a>
     </div>
 
     <div class="card shadow-sm">

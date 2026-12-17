@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
@@ -18,19 +19,23 @@ class PostController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Hiển thị form thêm bài viết
      */
     public function create()
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return view('posts.create', compact('categories'));
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Lưu bài viết mới (tạm thời chưa kiểm tra dữ liệu)
      */
     public function store(Request $request)
     {
-        //
+        Post::create($request->only(['title', 'content', 'category_id']));
+
+        return redirect()->route('posts.index');
     }
 
     /**
