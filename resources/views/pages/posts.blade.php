@@ -14,12 +14,12 @@
             <div class="col-md-6">
                 <div class="card h-100 post-card">
                     <div class="card-body">
-                        <span class="badge text-bg-info mb-2">{{ $post['category'] }}</span>
-                        <h5 class="card-title">{{ $post['id'] }}. {{ $post['title'] }}</h5>
-                        <p class="card-text">{{ $post['summary'] }}</p>
+                        <span class="badge text-bg-info mb-2">{{ $post->category->name }}</span>
+                        <h5 class="card-title">{{ $post->title }}</h5>
+                        <p class="card-text">{{ \Illuminate\Support\Str::limit($post->content, 120) }}</p>
                     </div>
                     <div class="card-footer small text-secondary">
-                        Tác giả: {{ $post['author'] }} | Ngày đăng: {{ $post['created_at'] }}
+                        Mã bài: {{ $post->id }} | Ngày đăng: {{ $post->created_at->format('d/m/Y') }}
                     </div>
                 </div>
             </div>
