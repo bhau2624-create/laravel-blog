@@ -6,17 +6,34 @@ use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Models\Category;
 use App\Models\Post;
+use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
     /**
-     * Hiển thị danh sách bài viết, 10 bài mỗi trang
+     * Hiển thị danh sách bài viết có tìm kiếm theo tiêu đề và lọc theo danh mục
      */
-    public function index()
+    public function index(Request $request)
     {
-        $posts = Post::with('category')->latest()->paginate(10);
+        $keyword = $request->input('keyword');
+        $categoryId = $request->input('category_id');
 
-        return view('posts.index', compact('posts'));
+        $posts = Post::with('category')
+            // when(điều kiện, hàm): chỉ thêm where khi điều kiện có giá trị
+            ->when($keyword, function ($query, $keyword) {
+                $query->where('title', 'like', '%' . $keyword . '%');
+            })
+            ->when($categoryId, function ($query, $categoryId) {
+                $query->where('category_id', $categoryId);
+            })
+            ->latest()
+            ->paginate(10)
+            // Giữ lại keyword, category_id trên URL khi chuyển trang
+            ->withQueryString();
+
+        $categories = Category::orderBy('name')->get();
+
+        return view('posts.index', compact('posts', 'categories', 'keyword', 'categoryId'));
     }
 
     /**
