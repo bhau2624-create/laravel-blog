@@ -13,7 +13,7 @@
                     <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Giới thiệu</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('posts') ? 'active' : '' }}" href="{{ route('posts') }}">Bài viết</a>
+                    <a class="nav-link {{ request()->routeIs('posts.*') ? 'active' : '' }}" href="{{ route('posts.index') }}">Bài viết</a>
                 </li>
             </ul>
         </div>
