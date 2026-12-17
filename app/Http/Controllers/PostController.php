@@ -34,11 +34,12 @@ class PostController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Hiển thị chi tiết bài viết
+     * Route model binding: Laravel tự tìm Post theo {post} trên URL, không có thì trả về 404
      */
-    public function show(string $id)
+    public function show(Post $post)
     {
-        //
+        return view('posts.show', compact('post'));
     }
 
     /**
